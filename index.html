@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, #ffe9f2 0%, transparent 70%),
+        linear-gradient(180deg, #ffe0f0 0%, #fff0f8 60%);
+      overflow: hidden;
+      text-align: center;
+      color: #5a2a3a;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .screen.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: all;
+    }
+
+    h1, h2, p {
+      margin: 10px 0;
+    }
+
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; }
+    p  { font-size: 18px; }
+
+    button {
+      margin: 12px;
+      padding: 12px 28px;
+      font-size: 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 20px rgba(255, 77, 136, 0.25);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff6fae, #ff4d88);
+      color: white;
+    }
+
+    .no {
+      background: #f1f1f1;
+      color: #555;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    }
+
+    img {
+      max-width: 80%;
+      max-height: 40vh;
+      border-radius: 22px;
+      margin: 18px 0;
+      box-shadow: 0 15px 30px rgba(255, 77, 136, 0.25);
+    }
+
+    .small {
+      font-size: 13px;
+      opacity: 0.7;
+      margin-top: 12px;
+    }
+
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 18px;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="screen active" id="s1">
+  <h2>милая, тебе понравился сегодняшний вечер?</h2>
+  <button class="yes" onclick="toScreen('s3')">да</button>
+  <button class="no" onclick="toScreen('s2')">нет</button>
+</div>
+
+<!-- 2 -->
+<div class="screen" id="s2">
+  <h2>даю тебе еще один шанс</h2>
+  <img src="chance.jpg" alt="">
+  <button class="yes" onclick="toScreen('s3')">да</button>
+</div>
+
+<!-- 3 -->
+<div class="screen" id="s3">
+  <p>ну замечательно, мне тоже очень понравилось 🥰</p>
+  <img src="photo1.jpg" alt="">
+  <button class="yes" onclick="toScreen('s4')">продолжить</button>
+</div>
+
+<!-- 4 -->
+<div class="screen" id="s4">
+  <h2>ты меня любишь?</h2>
+  <button class="yes" onclick="toScreen('s5')">да</button>
+  <button class="no" id="runaway">нет</button>
+</div>
+
+<!-- 5 -->
+<div class="screen" id="s5">
+  <p>и я тебя очень сильно люблю киса! ❤️</p>
+  <img src="photo2.jpg" alt="">
+  <button class="yes" onclick="toScreen('s6')">продолжить</button>
+</div>
+
+<!-- 6 -->
+<div class="screen" id="s6">
+  <h1>Евочка, ты будешь моей валентинкой?</h1>
+  <button class="yes" onclick="toScreen('s7')">да</button>
+  <button class="no" onclick="growYes()">нет</button>
+</div>
+
+<!-- 7 -->
+<div class="screen" id="s7">
+  <h1>УРАААААААА!!!❤️</h1>
+  <p>я обожаю тебя киса🥰</p>
+  <p>с днем святого валентина💖</p>
+  <p class="small">я очень старался, надеюсь тебе понравится</p>
+  <p class="small">специально для тебя, от илюши!</p>
+</div>
+
+<script>
+  function toScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // убегающая кнопка
+  const noBtn = document.getElementById('runaway');
+  if (noBtn) {
+    noBtn.addEventListener('click', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+  }
+
+  // рост кнопки "да"
+  function growYes() {
+    const yes = document.querySelector('#s6 .yes');
+    yes.dataset.s = (yes.dataset.s || 1) * 1.25;
+    yes.style.transform = `scale(${yes.dataset.s})`;
+  }
+
+  // сердечки
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = '❤️';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = 3 + Math.random() * 3 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 300);
+</script>
+
+</body>
+</html>
